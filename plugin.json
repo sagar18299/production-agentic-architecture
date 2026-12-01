@@ -1,0 +1,17 @@
+{
+  "name": "production-agentic-architecture",
+  "displayName": "Production Agentic AI Architecture",
+  "version": "1.0.0",
+  "description": "Production-grade 12-layer architecture blueprint, engineering rules, and build procedure for creating secure, observable, multi-tenant Agentic AI and enterprise RAG applications.",
+  "author": {
+    "name": "Sagar Sharma",
+    "url": "https://github.com/sagar18299"
+  },
+  "homepage": "https://github.com/sagar18299/production-agentic-architecture",
+  "repository": "https://github.com/sagar18299/production-agentic-architecture",
+  "suggestedPrompts": [
+    "Design and scaffold a new 12-layer production Agentic AI application for my domain",
+    "Add a multi-agent orchestrator with Planner, Researcher, Analyst, and Coder sub-agents plus an RBAC tool registry",
+    "Audit my existing RAG or AI agent codebase against the 12-layer production rules checklist"
+  ]
+}
