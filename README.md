@@ -110,6 +110,9 @@ flowchart TB
 
 ```text
 production-agentic-architecture/
+├── .claude-plugin/
+│   ├── marketplace.json              # Claude Code plugin marketplace catalog
+│   └── plugin.json                   # Claude Code plugin manifest
 ├── assets/
 │   ├── 12-layer-architecture.png     # Visual 12-layer reference diagram
 │   ├── demo.gif                      # 30-second audit & fix CLI walkthrough
@@ -150,14 +153,21 @@ production-agentic-architecture/
 npx skills add sagar18299/production-agentic-architecture
 ```
 
-### Option 2: Antigravity Plugin (Installs Skill + Always-On Rules as One Toggleable Bundle)
+### Option 2: Claude Code Native Plugin Marketplace
+
+```bash
+/plugin marketplace add sagar18299/production-agentic-architecture
+/plugin install production-agentic-architecture@production-agentic-architecture-marketplace
+```
+
+### Option 3: Antigravity Plugin (Installs Skill + Always-On Rules as One Toggleable Bundle)
 
 ```bash
 git clone https://github.com/sagar18299/production-agentic-architecture.git \
   ~/.gemini/config/plugins/production-agentic-architecture
 ```
 
-### Option 3: Per-Repository Setup (Any LLM / IDE)
+### Option 4: Per-Repository Setup (Any LLM / IDE)
 
 Copy `skills/production-agentic-architecture/` into `.agents/skills/` and `rules/AGENTS.md` to the root of your project repository (GitHub Copilot and Codex also read `AGENTS.md` automatically).
 

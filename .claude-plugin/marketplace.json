@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "production-agentic-architecture-marketplace",
+  "version": "1.0.0",
+  "description": "Production-grade 12-layer architecture blueprint, engineering rules, and Agent Skill (SKILL.md) for building secure, observable, multi-tenant Agentic AI and enterprise RAG applications.",
+  "owner": {
+    "name": "Sagar Sharma",
+    "url": "https://github.com/sagar18299"
+  },
+  "plugins": [
+    {
+      "name": "production-agentic-architecture",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Production-grade 12-layer architecture blueprint, engineering rules, and build procedure for creating secure, observable, multi-tenant Agentic AI and enterprise RAG applications.",
+      "author": {
+        "name": "Sagar Sharma",
+        "url": "https://github.com/sagar18299"
+      },
+      "license": "MIT",
+      "keywords": [
+        "agent-skills",
+        "agentic-ai",
+        "langgraph",
+        "litellm",
+        "rag",
+        "mcp",
+        "architecture",
+        "guardrails",
+        "multi-tenant"
+      ]
+    }
+  ]
+}

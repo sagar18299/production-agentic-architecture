@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "production-agentic-architecture",
+  "displayName": "Production Agentic AI Architecture",
+  "version": "1.0.0",
+  "description": "Production-grade 12-layer architecture blueprint, engineering rules, and build procedure for creating secure, observable, multi-tenant Agentic AI and enterprise RAG applications.",
+  "author": {
+    "name": "Sagar Sharma",
+    "url": "https://github.com/sagar18299"
+  },
+  "homepage": "https://github.com/sagar18299/production-agentic-architecture",
+  "repository": "https://github.com/sagar18299/production-agentic-architecture",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "agentic-ai",
+    "langgraph",
+    "litellm",
+    "rag",
+    "mcp",
+    "architecture",
+    "guardrails",
+    "multi-tenant"
+  ]
+}
