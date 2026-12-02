@@ -1,8 +1,108 @@
-# Production-Grade Agentic AI Application Architecture (Agent Skill & Plugin)
+# Production-Grade Agentic AI Application Architecture
 
-A model-agnostic, open-source **Agent Skill + Antigravity Plugin + `AGENTS.md` Rules** package that teaches any LLM coding assistant (**Antigravity, Claude Code, Gemini CLI, Codex, Cursor, Windsurf, GitHub Copilot**) how to design, scaffold, and verify **production-ready, secure, observable, and scalable 12-layer Agentic AI applications**.
+[![GitHub Stars](https://img.shields.io/github/stars/sagar18299/production-agentic-architecture?style=for-the-badge&logo=github&color=6366f1)](https://github.com/sagar18299/production-agentic-architecture/stargazers)
+[![GitHub Release](https://img.shields.io/github/v/release/sagar18299/production-agentic-architecture?style=for-the-badge&color=0ea5e9)](https://github.com/sagar18299/production-agentic-architecture/releases)
+[![License: MIT](https://img.shields.io/github/license/sagar18299/production-agentic-architecture?style=for-the-badge&color=10b981)](./LICENSE)
+
+[![Works with Antigravity](https://img.shields.io/badge/Works_With-Antigravity-6366f1?style=flat-square)](https://github.com/sagar18299/production-agentic-architecture)
+[![Works with Claude Code](https://img.shields.io/badge/Works_With-Claude_Code-f59e0b?style=flat-square)](https://github.com/sagar18299/production-agentic-architecture)
+[![Works with Cursor](https://img.shields.io/badge/Works_With-Cursor-0ea5e9?style=flat-square)](https://github.com/sagar18299/production-agentic-architecture)
+[![Works with Codex](https://img.shields.io/badge/Works_With-Codex-10b981?style=flat-square)](https://github.com/sagar18299/production-agentic-architecture)
+[![Works with Gemini CLI](https://img.shields.io/badge/Works_With-Gemini_CLI-8b5cf6?style=flat-square)](https://github.com/sagar18299/production-agentic-architecture)
+[![Works with GitHub Copilot](https://img.shields.io/badge/Works_With-GitHub_Copilot-ec4899?style=flat-square)](https://github.com/sagar18299/production-agentic-architecture)
+
+A model-agnostic, open-source **Agent Skill + Antigravity Plugin + `AGENTS.md` Rules** package that teaches any LLM coding assistant (**Antigravity, Claude Code, Gemini CLI, Codex, Cursor, Windsurf, GitHub Copilot**) how to design, scaffold, audit, and verify **production-ready, secure, observable, and scalable 12-layer Agentic AI applications**.
+
+```bash
+npx skills add sagar18299/production-agentic-architecture
+```
 
 > **Live AWS Reference Implementation:** [sagar18299/production-rag-aws](https://github.com/sagar18299/production-rag-aws)
+
+---
+
+## 12-Layer Reference Architecture
+
+![12-Layer Production Agentic AI Architecture](./assets/12-layer-architecture.png)
+
+<details>
+<summary>View interactive Mermaid diagram</summary>
+
+```mermaid
+flowchart TB
+    subgraph L1["1. Users & Channels"]
+        U1["Web / Mobile / Desktop UI · Slack / Teams · REST + SSE · /health/*"]
+    end
+
+    subgraph L5["5. Defense-in-Depth Guardrails"]
+        IG["Input: Schema, Prompt Injection, PII/Secrets, Policy"]
+        OG["Output: Tool Sanitization, Citations, PII Masking, Abstention"]
+    end
+
+    subgraph L2["2. Orchestration Layer (LangGraph StateGraph)"]
+        RH["Request Handling (OIDC/JWT RS256, TenantContext, Rate Limit)"]
+        PL["Planner / Reasoner (1..max_steps)"]
+        SA["Sub-Agents: Researcher · Analyst · Coder + Memory Manager"]
+        AE["Action Executor (Tool Selection, Citations, SSE Stream)"]
+        L12["12. Human-in-the-Loop (requires_approval + Feedback)"]
+        RH --> PL --> SA --> AE
+        AE -.-> L12
+    end
+
+    subgraph L3["3. Tools & Integrations"]
+        TR["RBAC ToolRegistry · MCP Adapters · AST / Sandbox Exec"]
+    end
+
+    subgraph L4["4. Context & Memory"]
+        CM["Redis Short-Term · Long-Term Store · Hybrid Vector DB (Dense+BM25+RRF) · KG"]
+    end
+
+    subgraph L6["6. LLM Gateway (LiteLLM Proxy)"]
+        GW["Logical Aliases · Retries · Circuit Breakers · Failover · Offline Mode"]
+    end
+
+    subgraph L7["7. Model Layer"]
+        MD["Claude · GPT · Gemini · Nova | Llama · Mistral · Qwen"]
+    end
+
+    subgraph L8_11["Foundation, Governance & Delivery (Layers 8–11)"]
+        L8["8. Observability & Evals (JSON Logs, X-Request-ID, Traces, RAGAS/CI Gates)"]
+        L9["9. Security & Governance (Multi-Tenant RBAC, Keyless IAM, VPC/WAF, GDPR)"]
+        L10["10. Infrastructure (Modular Terraform IaC, Private VPC, Containers)"]
+        L11["11. DevOps & CI/CD (Ruff, Mypy, Zero-Key Offline Pytest, OIDC CD)"]
+    end
+
+    L1 --> IG --> RH
+    AE --> OG --> L1
+    SA <--> L3
+    SA <--> L4
+    PL <--> L6 <--> L7
+    L2 -.-> L8_11
+    L6 -.-> L8_11
+```
+
+</details>
+
+---
+
+## See It in Action
+
+![Demo: Auditing and fixing a RAG repo with production-agentic-architecture](./assets/demo.gif)
+
+---
+
+## Default AI Agent vs. With This Skill
+
+| Capability | Default AI Coding Agent | With `production-agentic-architecture` |
+| :--- | :--- | :--- |
+| **LLM Integration** | Hardcodes `openai` / `anthropic` SDK calls directly in routes | Routes via **LiteLLM Gateway** logical aliases (`agent-reason`, `agent-fast`) with circuit breakers & failover |
+| **Multi-Tenancy & RBAC** | Relies on prompt hints or omits `tenant_id` filters in vector DBs | Enforces verified `TenantContext(tenant_id, user_id, roles)` at every DB, cache, vector, and tool boundary |
+| **Guardrails** | Happy-path prompting with raw user/tool strings | **Defense-in-depth**: input injection/PII redaction, tool output sanitization, output citation checks & clean abstention |
+| **Tool & Code Safety** | Exposes raw DB clients or `eval()` / `exec()` to the LLM | RBAC-gated `ToolRegistry` (`allowed_roles`, timeouts, `ToolCallRecord`) + strict **AST whitelist / isolated sandbox** |
+| **Orchestration & Memory** | Single monolithic prompt loop with unbounded retries | Bounded **LangGraph** `Planner` → `Researcher / Analyst / Coder`, `max_steps`, Redis + Hybrid RAG (Dense + BM25 + RRF) |
+| **Offline Dev & CI** | Tests break or get skipped without live API keys | Mandatory **`LLM_GATEWAY_MODE=offline`** + `:memory:` stores so `pytest` and CI eval gates run with zero secrets |
+| **Prompts & Observability** | Prompts hardcoded in `.py` files; `print()` debugging | Versioned `prompts/*_v1.yaml` files, `X-Request-ID` correlation, structured JSON traces, token/cost tracking & RAGAS gates |
+| **Infra & Approvals** | Ad-hoc scripts and unchecked destructive tool calls | Modular **Terraform IaC**, keyless OIDC CI/CD, and optional **Layer 12 `requires_approval`** human checkpoints |
 
 ---
 
@@ -10,12 +110,16 @@ A model-agnostic, open-source **Agent Skill + Antigravity Plugin + `AGENTS.md` R
 
 ```text
 production-agentic-architecture/
-├── plugin.json                 # Antigravity plugin manifest
+├── assets/
+│   ├── 12-layer-architecture.png     # Visual 12-layer reference diagram
+│   ├── demo.gif                      # 30-second audit & fix CLI walkthrough
+│   └── social-preview.png            # 1280x640 repository banner
+├── plugin.json                       # Antigravity plugin manifest
 ├── rules/
-│   └── AGENTS.md               # Always-on architectural invariants
+│   └── AGENTS.md                     # Always-on architectural invariants
 └── skills/
     └── production-agentic-architecture/
-        ├── SKILL.md            # Step-by-step greenfield build procedure & invariants
+        ├── SKILL.md                  # Step-by-step greenfield build procedure & invariants
         └── references/
             ├── 12-layer-blueprint.md         # Full 12-layer spec, Mermaid diagrams & data contracts
             └── production-rules-checklist.md # Failure-mode mitigations, anti-patterns & ship checklist
@@ -55,7 +159,7 @@ git clone https://github.com/sagar18299/production-agentic-architecture.git \
 
 ### Option 3: Per-Repository Setup (Any LLM / IDE)
 
-Copy `skills/production-agentic-architecture/` into `.agents/skills/` and `rules/AGENTS.md` to the root of your project repository.
+Copy `skills/production-agentic-architecture/` into `.agents/skills/` and `rules/AGENTS.md` to the root of your project repository (GitHub Copilot and Codex also read `AGENTS.md` automatically).
 
 ---
 
